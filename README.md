@@ -1,6 +1,6 @@
 # Foodie
 
-A responsive food delivery application built with React, Express, JWT authentication, and SQLite.
+A responsive food delivery application built with React, Django REST, JWT authentication, and SQLite.
 
 ## Features
 
@@ -14,15 +14,22 @@ A responsive food delivery application built with React, Express, JWT authentica
 
 ## Run locally
 
-1. Copy `.env.example` to `.env` and set the JWT secret.
-2. Start both services:
+1. Install the frontend and backend dependencies:
 
 ```bash
 npm install
+python3 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
+.venv/bin/python backend/manage.py migrate
+```
+
+2. Start both services:
+
+```bash
 npm run dev:all
 ```
 
-Open `http://localhost:5173`. The API runs at `http://localhost:3001`.
+Open `http://localhost:5173`. The Django API runs at `http://localhost:8000`. You can also open `http://localhost:8000/admin/`.
 
 ## Build
 
